@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Patient Monitoring System
 
-## Getting Started
+A real-time patient form and staff monitoring system built with Next.js, TailwindCSS, and Socket.IO.
 
-First, run the development server:
+## ✨ Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Patient Form**: Multi-step form with validation using React Hook Form + Zod
+- **Staff Dashboard**: Real-time queue monitoring with Socket.IO
+- **Multiple Queues**: Support for active and submitted patients
+- **Status Indicators**: Active, inactive, and submitted states
+- **Real-time Sync**: Instant updates without database
+- **Responsive Design**: Works on mobile, tablet, and desktop
+- **Typing Indicators**: See when patients are typing
+- **Queue Statistics**: Live stats dashboard
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🛠️ Tech Stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Framework**: [Next.js 14](https://nextjs.org/) (App Router)
+- **Styling**: [TailwindCSS](https://tailwindcss.com/)
+- **Real-time**: [Socket.IO](https://socket.io/)
+- **Forms**: React Hook Form + Zod validation
+- **Language**: TypeScript
+- **Deployment**: [Vercel](https://vercel.com)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🚀 Live Demo
 
-## Learn More
+[![Deployed on Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-black?style=for-the-badge&logo=vercel)](https://test-agnos-assignment.vercel.app)
 
-To learn more about Next.js, take a look at the following resources:
+**URL**: [https://test-agnos-assignment.vercel.app](https://test-agnos-assignment.vercel.app)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 📋 Prerequisites
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Node.js 18.x or later
+- npm or yarn or pnpm or bun
 
-## Deploy on Vercel
+## 🔧 Installation
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/your-username/test-agnos-assignment.git
+   cd test-agnos-assignment
