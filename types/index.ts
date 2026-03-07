@@ -8,24 +8,24 @@ export interface PatientData {
   phoneNumber: string;
   email: string;
   address: string;
-  postalCode?: string; // <-- เพิ่ม
-  province?: string; // <-- เพิ่ม
+  postalCode?: string; 
+  province?: string; 
   preferredLanguage: string;
   nationality: string;
   emergencyContact?: {
     name: string;
     relationship: string;
-    phone?: string; // <-- เพิ่มเบอร์ฉุกเฉิน
+    phone?: string; 
   };
   religion?: string;
   lastUpdated: number;
   status: 'active' | 'inactive' | 'submitted';
   queueNumber?: number;
   roomNumber?: string;
-  isTyping?: boolean; // <-- เพิ่ม
-  submittedAt?: number; // <-- เพิ่ม
-  completedFields?: number; // <-- เพิ่ม
-  totalFields?: number; // <-- เพิ่ม
+  isTyping?: boolean; 
+  submittedAt?: number; 
+  completedFields?: number; 
+  totalFields?: number; 
 }
 
 export interface QueueStats {

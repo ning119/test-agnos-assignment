@@ -27,7 +27,7 @@ const FormField: React.FC<FormFieldProps> = ({
   const baseInputClass = "w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all duration-200 bg-white/90 backdrop-blur-sm";
   const errorClass = error ? "border-red-500 bg-red-50" : "border-gray-300 hover:border-gray-400";
 
-  // ลงทะเบียน field กับ react-hook-form
+  // field && react-hook-form
   const registration = register(name, { required });
 
   if (type === 'select' && options) {

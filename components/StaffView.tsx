@@ -6,7 +6,7 @@ import { PatientData, QueueStats } from '@/types';
 import { getSocket } from '@/lib/socket';
 import StatusIndicator from './StatusIndicator';
 
-// ข้อมูลจำลอง
+
 const mockPatients: PatientData[] = [
   {
     id: '1',
@@ -106,7 +106,7 @@ const StaffView: React.FC = () => {
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [showStats, setShowStats] = useState(true);
 
-  // คำนวณสถิติ
+
   const stats: QueueStats = useMemo(() => {
     const currentPatients = useMockData ? mockPatients : patients;
     return {
@@ -114,7 +114,7 @@ const StaffView: React.FC = () => {
       active: currentPatients.filter(p => p.status === 'active').length,
       inactive: currentPatients.filter(p => p.status === 'inactive').length,
       submitted: currentPatients.filter(p => p.status === 'submitted').length,
-      averageWaitTime: 15 // นาที
+      averageWaitTime: 15 
     };
   }, [patients, useMockData]);
 
@@ -191,7 +191,7 @@ const StaffView: React.FC = () => {
     };
   }, [selectedPatient]);
 
-  // ฟังก์ชัน refresh
+
   const handleRefresh = useCallback(() => {
     setIsRefreshing(true);
     const socket = getSocket();
@@ -199,7 +199,7 @@ const StaffView: React.FC = () => {
     setTimeout(() => setIsRefreshing(false), 1000);
   }, []);
 
-  // ฟังก์ชัน export
+
   const handleExport = useCallback(() => {
     const dataToExport = useMockData ? mockPatients : patients;
     const csv = [
@@ -223,11 +223,11 @@ const StaffView: React.FC = () => {
     a.click();
   }, [patients, useMockData]);
 
-  // กรองและเรียงข้อมูล
+
   const filteredAndSortedPatients = useMemo(() => {
     let current = useMockData ? mockPatients : patients;
     
-    // ค้นหา
+
     if (searchTerm) {
       current = current.filter(p => 
         p.firstName.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -237,12 +237,12 @@ const StaffView: React.FC = () => {
       );
     }
     
-    // กรองตามสถานะ
+
     if (filterStatus !== 'all') {
       current = current.filter(p => p.status === filterStatus);
     }
     
-    // เรียงลำดับ
+
     return [...current].sort((a, b) => {
       switch (sortBy) {
         case 'queue':
@@ -259,7 +259,7 @@ const StaffView: React.FC = () => {
     });
   }, [patients, useMockData, searchTerm, filterStatus, sortBy]);
 
-  // ฟังก์ชัน helper
+
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'active': return 'bg-green-500';

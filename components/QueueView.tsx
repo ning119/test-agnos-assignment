@@ -9,7 +9,7 @@ interface QueueViewProps {
 }
 
 const QueueView: React.FC<QueueViewProps> = ({ patients, onSelectPatient }) => {
-  // เรียงตาม lastUpdated
+
   const sortedPatients = [...patients].sort((a, b) => b.lastUpdated - a.lastUpdated);
 
   const getStatusColor = (status: string) => {

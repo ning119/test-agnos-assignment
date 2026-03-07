@@ -12,7 +12,7 @@ import StatusIndicator from './StatusIndicator';
 import { PatientData } from '@/types';
 import { getSocket } from '@/lib/socket';
 
-// ปรับปรุง Schema ให้มี Postal Code
+
 const patientSchema = z.object({
   firstName: z.string().min(1, 'First name is required'),
   middleName: z.string().optional(),
@@ -134,9 +134,9 @@ const PatientForm: React.FC = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [queueNumber, setQueueNumber] = useState<number | null>(null);
   const [completedFields, setCompletedFields] = useState(0);
-  const [totalFields, setTotalFields] = useState(13); // จำนวนฟิลด์ทั้งหมด
+  const [totalFields, setTotalFields] = useState(13); 
   
-  // State สำหรับ Popup
+  // State Popup
   const [popup, setPopup] = useState<{
     show: boolean;
     type: 'success' | 'error';
@@ -183,7 +183,7 @@ const PatientForm: React.FC = () => {
   // Watch all form values
   const formValues = watch();
 
-  // คำนวณฟิลด์ที่กรอกแล้ว
+  // call
   useEffect(() => {
     const filled = Object.entries(formValues).filter(([key, value]) => {
       if (key === 'gender' && value === 'prefer-not-to-say') return false;
@@ -193,19 +193,18 @@ const PatientForm: React.FC = () => {
     setCompletedFields(filled);
   }, [formValues]);
 
-  // จัดการ typing indicator
+  // typing indicator
   useEffect(() => {
     if (isDirty) {
-      // เคลียร์ timer เดิม
+
       if (typingTimerRef.current) {
         clearTimeout(typingTimerRef.current);
       }
 
-      // ส่งว่าเริ่มพิมพ์
+ 
       const socket = getSocket();
       socket.emit('typing-start', patientId);
 
-      // ตั้ง timer ว่านานเกิน 3 วินาทีให้หยุด typing
       typingTimerRef.current = setTimeout(() => {
         socket.emit('typing-stop', patientId);
       }, 3000);
@@ -218,7 +217,6 @@ const PatientForm: React.FC = () => {
     };
   }, [formValues, isDirty, patientId]);
 
-  // สร้าง patient data
   const createPatientData = useCallback((data: Partial<PatientFormData>, newStatus: 'active' | 'inactive' | 'submitted'): PatientData => {
     return {
       id: patientId,
@@ -298,7 +296,7 @@ const PatientForm: React.FC = () => {
         setStatus('inactive');
         sendSocketUpdate(formValues, 'inactive');
         
-        // ส่ง typing stop ด้วย
+
         const socket = getSocket();
         socket.emit('typing-stop', patientId);
       }, 30000);
@@ -311,7 +309,7 @@ const PatientForm: React.FC = () => {
     };
   }, [formValues, isDirty, sendSocketUpdate, patientId]);
 
-  // Effect for updating lastUpdated time
+
   useEffect(() => {
     const interval = setInterval(() => {
       setLastUpdated(Date.now());
@@ -330,15 +328,15 @@ const PatientForm: React.FC = () => {
         clearTimeout(inactivityTimerRef.current);
       }
       
-      // Success - ส่งข้อมูลผ่าน Socket โดยไม่ต้องรอ API
+
       const socket = getSocket();
       const patientData = createPatientData(data, 'submitted');
       
-      // ส่งข้อมูลไปยัง server
+
       socket.emit('patient-submit', patientData);
       setStatus('submitted');
       
-      // แสดง Popup สำเร็จ
+
       setPopup({
         show: true,
         type: 'success',
@@ -370,7 +368,6 @@ const PatientForm: React.FC = () => {
     router.push('/');
   };
 
-  // คำนวณความคืบหน้า
   const progressPercentage = Math.round((completedFields / totalFields) * 100);
 
   return (

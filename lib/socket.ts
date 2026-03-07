@@ -6,7 +6,6 @@ const MAX_RECONNECT_ATTEMPTS = 5;
 
 export const getSocket = () => {
   if (!socket) {
-    // กำหนด URL ให้ถูกต้อง
     const socketUrl = process.env.NEXT_PUBLIC_SOCKET_URL || 
       (typeof window !== 'undefined' ? window.location.origin : 'http://localhost:3000');
 
@@ -34,7 +33,6 @@ export const getSocket = () => {
       console.error('❌ Socket connection error:', error.message);
       reconnectAttempts++;
 
-      // ถ้าเชื่อมต่อด้วย polling ไม่ได้ ให้ลองใช้ websocket
       if (socket && socket.io.opts.transports) {
         if (reconnectAttempts > 3) {
           console.log('Switching to websocket only...');
@@ -46,7 +44,6 @@ export const getSocket = () => {
     socket.on('disconnect', (reason) => {
       console.log('📴 Socket disconnected:', reason);
       if (reason === 'io server disconnect') {
-        // Server ตัดการเชื่อมต่อ, ให้ reconnect
         socket?.connect();
       }
     });
@@ -89,7 +86,7 @@ export const disconnectSocket = () => {
   }
 };
 
-// ฟังก์ชันตรวจสอบสถานะ
+
 export const getSocketStatus = () => {
   if (!socket) return 'disconnected';
   if (socket.connected) return 'connected';
